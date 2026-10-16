@@ -1,0 +1,405 @@
+/* ─────────────────────────────────────────────
+   POS page styles
+   ───────────────────────────────────────────── */
+
+.pos-page {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  height: calc(100vh - 56px - 48px); /* viewport − topbar − content padding */
+}
+
+/* ── LEFT: products ── */
+.pos-products {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.pos-topbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pos-search {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.pos-search:focus {
+  outline: 2px solid #0ea5e9;
+  border-color: #0ea5e9;
+}
+
+.pos-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.filter-btn:hover {
+  background: #f1f5f9;
+}
+
+.filter-btn.active {
+  background: #0ea5e9;
+  color: white;
+  border-color: #0ea5e9;
+}
+
+/* Product grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #94a3b8;
+  padding: 40px 0;
+}
+
+.product-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+.product-info {
+  margin-top: 8px;
+  flex: 1;
+}
+
+.product-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.product-size {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 2px 0;
+}
+
+.product-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f766e;
+  margin: 4px 0;
+}
+
+.stock {
+  font-size: 0.78rem;
+  color: #16a34a;
+}
+
+.stock.out {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.add-btn {
+  margin-top: 8px;
+  padding: 8px;
+  border: none;
+  background: #0f766e;
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: #115e59;
+}
+
+.add-btn:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* ── RIGHT: cart ── */
+.pos-cart {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.cart-title {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #1e293b;
+}
+
+.empty-cart {
+  color: #94a3b8;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.cart-list {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.cart-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cart-item-info strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.cart-price {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cart-item-controls button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 4px;
+}
+
+.cart-item-controls button:hover {
+  background: #f1f5f9;
+}
+
+.qty {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.remove-btn {
+  margin-left: auto;
+  color: #dc2626;
+  border-color: #fecaca !important;
+}
+
+.cart-line-total {
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #0f172a;
+  margin-top: 4px;
+}
+
+.cart-totals {
+  border-top: 2px solid #e5e7eb;
+  padding-top: 10px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+
+.grand-total {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.cash-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 10px 0;
+}
+
+.cash-label input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.cash-label input:focus {
+  outline: 2px solid #0ea5e9;
+  border-color: #0ea5e9;
+}
+
+.change-row {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.change-row .positive {
+  color: #16a34a;
+}
+
+.change-row .negative {
+  color: #dc2626;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.checkout-btn,
+.clear-btn,
+.print-btn {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+}
+
+.checkout-btn {
+  background: #0f766e;
+  color: white;
+}
+
+.checkout-btn:hover {
+  background: #115e59;
+}
+
+.clear-btn {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.clear-btn:hover {
+  background: #fee2e2;
+}
+
+.print-btn {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.print-btn:hover {
+  background: #dbeafe;
+}
+
+/* ─────────────────────────────────────────────
+   Receipt (print-only)
+   ───────────────────────────────────────────── */
+
+/* Hidden on screen */
+.receipt-print {
+  display: none;
+}
+
+/* When printing: hide everything, show only the receipt */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible;
+  }
+
+  .receipt-print {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80mm;               /* standard thermal receipt width */
+    padding: 10mm;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: black;
+  }
+
+  .receipt-print h2 {
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .receipt-sub {
+    text-align: center;
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .receipt-print table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+  }
+
+  .receipt-print th,
+  .receipt-print td {
+    padding: 2px 0;
+  }
+
+  .receipt-print hr {
+    border: none;
+    border-top: 1px dashed black;
+    margin: 6px 0;
+  }
+
+  .receipt-thanks {
+    text-align: center;
+    margin-top: 10px;
+  }
+}
