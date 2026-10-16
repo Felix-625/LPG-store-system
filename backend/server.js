@@ -12,6 +12,7 @@ import cors from "cors";
 // 3. Route modules
 import healthRoutes from "./routes/health.js";
 import productRoutes from "./routes/products.js";
+import authRoutes from "./routes/auth.js";
 
 // 4. Middleware
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
@@ -26,6 +27,7 @@ app.use(express.json());
 // 7. Mount routes
 app.use("/api/health", healthRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
 
 // 8. Root endpoint
 app.get("/", (req, res) => {
