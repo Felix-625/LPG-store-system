@@ -1,7 +1,9 @@
 // ─────────────────────────────────────────────
-// MainLayout.jsx — sidebar + top bar + page content
+// MainLayout.jsx — sidebar + topbar + content
+// Topbar shows the current user and a Logout button.
 // ─────────────────────────────────────────────
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { getCurrentUser, clearAuth } from "../lib/auth";
 import "./MainLayout.css";
 
 const navItems = [
@@ -13,6 +15,14 @@ const navItems = [
 ];
 
 export default function MainLayout() {
+  const navigate = useNavigate();
+  const user = getCurrentUser();
+
+  const handleLogout = () => {
+    clearAuth();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <div className="layout">
       {/* Sidebar */}
@@ -33,13 +43,24 @@ export default function MainLayout() {
         </nav>
       </aside>
 
-      {/* Main content area */}
+      {/* Main area */}
       <div className="main-area">
         <header className="topbar">
-          <span>Welcome</span>
+          <div className="topbar-user">
+            {user ? (
+              <>
+                <span className="user-name">{user.fullName || user.username}</span>
+                <span className="user-role">{user.role}</span>
+              </>
+            ) : (
+              <span>Not signed in</span>
+            )}
+          </div>
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
+          </button>
         </header>
         <main className="content">
-          {/* Outlet is where the matched page renders */}
           <Outlet />
         </main>
       </div>

@@ -1,67 +1,42 @@
 /* ─────────────────────────────────────────────
-   Main layout styles (sidebar + content)
+   Topbar user info + logout button
    ───────────────────────────────────────────── */
 
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* Sidebar */
-.sidebar {
-  width: 220px;
-  background-color: #1e293b;
-  color: #e2e8f0;
-  padding: 20px 0;
-  flex-shrink: 0;
-}
-
-.brand {
-  font-size: 1.25rem;
-  font-weight: 700;
-  padding: 0 20px 20px;
-  border-bottom: 1px solid #334155;
-  margin-bottom: 12px;
-}
-
-.nav-link {
-  display: block;
-  padding: 12px 20px;
-  color: #cbd5e1;
-  transition: background 0.15s;
-}
-
-.nav-link:hover {
-  background-color: #334155;
-}
-
-.nav-link.active {
-  background-color: #0ea5e9;
-  color: white;
-  font-weight: 600;
-}
-
-/* Main area */
-.main-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
 .topbar {
-  height: 56px;
-  background-color: white;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 0 24px;
+  justify-content: space-between;   /* override earlier center */
+}
+
+.topbar-user {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  font-size: 0.9rem;
-  color: #475569;
+  gap: 8px;
+  color: #334155;
 }
 
-.content {
-  flex: 1;
-  padding: 24px;
-  overflow-y: auto;
+.user-name {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.user-role {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.logout-btn {
+  padding: 8px 14px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.logout-btn:hover {
+  background: #fee2e2;
 }
