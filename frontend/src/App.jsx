@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// App.jsx — sets up the page routes
+// App.jsx — routes
 // ─────────────────────────────────────────────
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
@@ -8,12 +8,16 @@ import Products from "./pages/Products";
 import POS from "./pages/POS";
 import Sales from "./pages/Sales";
 import Reports from "./pages/Reports";
+import Login from "./pages/Login";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* All pages inside this block will share the MainLayout */}
+        {/* Public */}
+        <Route path="/login" element={<Login />} />
+
+        {/* Protected — anything inside MainLayout should require auth */}
         <Route element={<MainLayout />}>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
